@@ -22,3 +22,11 @@ begin
   return total;
 end; $$;
 grant execute on function public.record_visit(text) to anon, authenticated;
+
+
+create table if not exists public.site_visits (
+  visitor_hash text primary key,
+  seen_at timestamptz not null default now()
+);
+alter table public.site_visits enable row level security;
+-- The record-visit Edge Function uses the service role and is the only writer.
