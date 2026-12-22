@@ -1,13 +1,59 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#cbd8eb" />
-  <title>kuki</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#cbd8eb" />
+<title>kuki</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Outfit,system-ui,sans-serif}
+body{min-height:100vh;color:#fff;background:linear-gradient(135deg,#aebdd4,#e8eaf2 48%,#b5c5db);overflow-x:hidden}
+.bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.stage{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:30px 16px}
+.card{width:min(640px,100%);padding:36px 28px 28px;border:1px solid #ffffff70;border-radius:28px;background:#ffffff29;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 22px 58px #26314d38;text-align:center}
+.avatar{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #ffffffeb;box-shadow:0 5px 18px #0005}
+h1{font-size:40px;line-height:1.12;font-weight:600;margin:18px 0 0}.badge{font-size:12px;vertical-align:middle;padding:3px 10px;border-radius:99px;background:#ffffff40;border:1px solid #ffffff70}
+.meta{margin:9px 0 0;font-size:13px;color:#ffffffd1;display:flex;gap:9px;justify-content:center;align-items:center}.dot{width:8px;height:8px;border-radius:50%;background:#3ddc84}
+.quick{display:flex;gap:20px;justify-content:center;margin:21px 0 23px;font-size:19px}.quick a{color:#fff;text-decoration:none}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px;border-radius:16px;background:#1e222f33;border:1px solid #ffffff40}
+.tabs button{padding:11px 0;border:1px solid transparent;border-radius:12px;background:none;color:#ffffffd1;font:inherit;font-size:14px;cursor:pointer;text-transform:lowercase}
+.tabs button.active{background:#ffffff40;border-color:#ffffff50;color:#fff}
+.panel{margin-top:22px;text-align:left}h2{font-size:14px;font-weight:500;color:#ffffffd1;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{min-width:0;display:flex;align-items:center;gap:12px;padding:9px 10px;min-height:62px;border-radius:14px;border:1px solid #ffffff35;background:#22253138;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.tile:hover{background:#ffffff40}.tile-icon{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:20px;color:#fff}.tile-text{display:flex;flex-direction:column;min-width:0}.tile-text b{font-weight:500;font-size:14px}.tile-text small{font-size:12px;color:#d5eaff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bio,.empty{color:#ffffffdc;line-height:1.6;text-align:center;padding:12px 0}.post{padding:12px 14px;border-radius:14px;background:#22253133;border:1px solid #ffffff50;margin-bottom:10px}
+@media(max-width:560px){.stage{padding:18px 12px}.card{padding:27px 16px 20px;border-radius:23px}.avatar{width:94px;height:94px}h1{font-size:34px}.grid{gap:8px}.tile{gap:8px;padding:8px;min-height:58px}.tile-icon{width:34px;height:34px;font-size:18px}.tile-text b{font-size:13px}.tile-text small{font-size:11px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+.visits{display:inline-block;margin-left:8px;font-size:13px;font-weight:400;color:#ffffffd1;vertical-align:middle}.quick{display:none!important}.tile-icon{background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.12))!important;border:1px solid rgba(255,255,255,.68);box-shadow:inset 0 1px 1px rgba(255,255,255,.72),0 6px 18px rgba(38,49,77,.16)}</style>
 </head>
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
-</html>
+<div id="root">
+<video class="bg" src="/public/background.mp4" autoplay loop muted playsinline></video>
+<main class="stage"><section class="card">
+<img class="avatar" src="/public/avatar.jpg" alt="kuki" />
+<h1>kuki <span class="visits">319 visits</span></h1>
+<nav class="tabs" role="tablist">
+<button class="active" data-tab="home" role="tab">home</button><button data-tab="posts" role="tab">posts</button><button data-tab="comments" role="tab">comments</button><button data-tab="socials" role="tab">socials</button>
+</nav>
+<div class="panel" id="panel"><h2>Find me</h2><div class="grid">
+<a class="tile" href="https://youtube.com/@Kuki_tech" target="_blank" rel="noreferrer"><span class="tile-icon" style="background:#e5202f">▶</span><span class="tile-text"><b>YouTube</b><small>Kuki_tech</small></span></a>
+<a class="tile" href="https://steamcommunity.com/id/kuki0771" target="_blank" rel="noreferrer"><span class="tile-icon" style="background:#2a3140">◉</span><span class="tile-text"><b>Steam</b><small>kuki0771</small></span></a>
+<button class="tile" data-copy="kuki0771"><span class="tile-icon" style="background:#d4501a">◎</span><span class="tile-text"><b>Kovaaks</b><small>kuki0771 (click to copy)</small></span></button>
+<button class="tile" data-copy="kuki071"><span class="tile-icon" style="background:#5865f2">◉</span><span class="tile-text"><b>Discord</b><small>kuki071 (click to copy)</small></span></button>
+<a class="tile" href="https://github.com/dev-kuki" target="_blank" rel="noreferrer"><span class="tile-icon" style="background:#1c2128">◉</span><span class="tile-text"><b>GitHub</b><small>dev-kuki</small></span></a>
+<a class="tile" href="https://x.com/dev_kuki" target="_blank" rel="noreferrer"><span class="tile-icon" style="background:#000">𝕏</span><span class="tile-text"><b>X / Twitter</b><small>@dev_kuki</small></span></a>
+<button class="tile" data-copy="kuki"><span class="tile-icon" style="background:#1db954">◉</span><span class="tile-text"><b>Spotify</b><small>kuki (click to copy)</small></span></button>
+<a class="tile" href="https://twitch.tv/Kuki8598989" target="_blank" rel="noreferrer"><span class="tile-icon" style="background:#9146ff">▣</span><span class="tile-text"><b>Twitch</b><small>Kuki8598989</small></span></a>
+<button class="tile" data-copy="kuki578"><span class="tile-icon" style="background:#222">♙</span><span class="tile-text"><b>Medal</b><small>kuki578 (click to copy)</small></span></button>
+<a class="tile" href="mailto:" target="_blank"><span class="tile-icon" style="background:#7a1020">✉</span><span class="tile-text"><b>Email</b><small>tuta.io</small></span></a>
+</div></div>
+</section></main>
+</div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(el=>el.addEventListener('click',async()=>{const value=el.dataset.copy;try{await navigator.clipboard.writeText(value);el.querySelector('small').textContent='copied!'}catch{el.querySelector('small').textContent=value}}));
+document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===btn));const panel=document.getElementById('panel');const tab=btn.dataset.tab;panel.innerHTML=tab==='home'?'<p class="bio">Thanks for stopping by. I build things and make videos about tech.</p>':tab==='posts'?'<p class="empty">No posts yet.</p>':tab==='comments'?'<p class="empty">No comments yet.</p>':panel.dataset.socials||panel.innerHTML;}));
+</script>
+<script type="module" src="/src/main.jsx"></script>
+</body></html>
