@@ -29,6 +29,7 @@ h1{font-size:40px;line-height:1.12;font-weight:600;margin:18px 0 0}.badge{font-s
 </style>
 </head>
 <body>
+<div id="root">
 <video class="bg" src="/public/background.mp4" autoplay loop muted playsinline></video>
 <main class="stage"><section class="card">
 <img class="avatar" src="/public/avatar.jpg" alt="kuki" />
@@ -51,10 +52,10 @@ h1{font-size:40px;line-height:1.12;font-weight:600;margin:18px 0 0}.badge{font-s
 <a class="tile" href="mailto:" target="_blank"><span class="tile-icon" style="background:#7a1020">✉</span><span class="tile-text"><b>Email</b><small>tuta.io</small></span></a>
 </div></div>
 </section></main>
+</div>
 <script>
 document.querySelectorAll('[data-copy]').forEach(el=>el.addEventListener('click',async()=>{const value=el.dataset.copy;try{await navigator.clipboard.writeText(value);el.querySelector('small').textContent='copied!'}catch{el.querySelector('small').textContent=value}}));
 document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===btn));const panel=document.getElementById('panel');const tab=btn.dataset.tab;panel.innerHTML=tab==='home'?'<p class="bio">Thanks for stopping by. I build things and make videos about tech.</p>':tab==='posts'?'<p class="empty">No posts yet.</p>':tab==='comments'?'<p class="empty">No comments yet.</p>':panel.dataset.socials||panel.innerHTML;}));
 </script>
-<div id="root" hidden></div>
 <script type="module" src="/src/main.jsx"></script>
 </body></html>
