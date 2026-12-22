@@ -28,7 +28,7 @@ body {
 }
 .stage {
   min-height: 100vh; display: grid; place-items: center;
-  padding: 34px 16px;
+  padding: 18px 16px 34px;
 }
 .card {
   width: min(640px, 100%);
@@ -50,7 +50,7 @@ h1 {
   font-size: 40px; line-height: 1.12; font-weight: 600;
   margin-top: 19px; text-shadow: 0 0 22px rgba(255,255,255,.5);
 }
-.badge {
+.visits { display:inline-block; margin-left:8px; font-size:13px; font-weight:400; color:var(--soft); vertical-align:middle; }\n.badge {
   display: inline-block; font-size: 12px; font-weight: 500;
   vertical-align: middle; padding: 3px 10px; border-radius: 999px;
   background: rgba(255,255,255,.23); border: 1px solid var(--edge);
@@ -60,7 +60,7 @@ h1 {
   display: flex; gap: 9px; justify-content: center; align-items: center;
 }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; }
-.quick {
+ .quick { display:none; }\n.quick-old {
   display: flex; gap: 20px; justify-content: center;
   margin: 21px 0 23px; font-size: 19px;
 }
@@ -83,22 +83,22 @@ h1 {
 .tabs button:focus-visible, .tile:focus-visible, .sound:focus-visible {
   outline: 2px solid #fff; outline-offset: 2px;
 }
-.panel { margin-top: 22px; text-align: left; animation: swap .2s ease; }
+.panel { margin-top: 18px; text-align: left; animation: swap .24s cubic-bezier(.22,.8,.24,1); }
 @keyframes swap { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 h2 { font-size: 14px; font-weight: 500; color: var(--soft); margin-bottom: 12px; }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .tile {
   min-width: 0; display: flex; align-items: center; gap: 12px;
   padding: 9px 10px; min-height: 62px; border-radius: 14px;
   border: 1px solid rgba(255,255,255,.2);
   background: rgba(34, 37, 49, .22); color: inherit; font: inherit;
   text-align: left; text-decoration: none; cursor: pointer;
-  transition: background .15s, transform .15s;
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
 }
-.tile:hover { background: rgba(255,255,255,.25); transform: translateY(-1px); }
+.tile:hover { background: rgba(255,255,255,.28); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(255,255,255,.12); }
 .tile-icon {
   flex: none; width: 40px; height: 40px; border-radius: 10px;
-  display: grid; place-items: center; font-size: 20px; color: #fff;
+  display: grid; place-items: center; font-size: 20px; color: #fff; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.5); box-shadow:inset 0 1px rgba(255,255,255,.45),0 5px 16px rgba(255,255,255,.1);
 }
 .tile-text { display: flex; flex-direction: column; min-width: 0; }
 .tile-text b { font-weight: 500; font-size: 14px; }
@@ -130,3 +130,4 @@ h2 { font-size: 14px; font-weight: 500; color: var(--soft); margin-bottom: 12px;
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+\n.comment-form{display:grid;gap:8px;margin-bottom:12px}.comment-form input,.comment-form textarea{width:100%;border:1px solid rgba(255,255,255,.35);border-radius:12px;background:rgba(255,255,255,.14);color:#fff;padding:10px 12px;font:inherit;outline:none}.comment-form textarea{min-height:72px;resize:vertical}.comment-form input::placeholder,.comment-form textarea::placeholder{color:rgba(255,255,255,.7)}.comment-form button{justify-self:start;border:1px solid rgba(255,255,255,.48);border-radius:12px;background:rgba(255,255,255,.24);color:#fff;padding:9px 14px;font:inherit;cursor:pointer}.comment-form button:disabled{opacity:.6;cursor:wait}.form-error{color:#ffd4d4}\n
